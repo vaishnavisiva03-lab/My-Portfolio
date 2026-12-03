@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
+    <title>Senco Virtual Store · Vaishnavi Sivaramakrishnan</title>
+    <meta
+      name="description"
+      content="A case study of the Senco Everlite virtual jewellery store: task flow, interface, and style guide for a younger audience."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=leadwide" />
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <article class="page case">
+          <div class="hero-bar">
+            <a class="brand" href="./">
+              <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
+              <span>Vaishnavi’s folio</span>
+            </a>
+            <nav class="hero-nav" aria-label="Pages">
+              <a href="./">Home</a>
+              <a href="./#work" aria-current="page">Projects</a>
+              <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+            </nav>
+            <a class="talk" href="./#connect">Let’s connect</a>
+          </div>
+
+          <a class="case-back" href="./#work">← Selected work</a>
+          <h1>A virtual jewellery store for a younger Senco audience.</h1>
+          <p class="case-lead">
+            Senco Gold’s Everlite store brings a curated jewellery collection into a 3D shop, with a treasure hunt and rewards alongside browsing and buying. I designed the task flow, interface, and style guide.
+          </p>
+
+          <ul class="case-labels">
+            <li>
+              <span>My role</span>
+              <strong>Task flow, UI, and style guide</strong>
+            </li>
+            <li>
+              <span>Timeline</span>
+              <strong>4 weeks</strong>
+            </li>
+            <li>
+              <span>Platform</span>
+              <strong>Website (responsive)</strong>
+            </li>
+          </ul>
+
+          <div class="case-hero thumb-senco has-cover">
+            <img src="assets/senco-cover.jpg?v=landing" alt="" />
+          </div>
+
+          <div class="case-layout">
+          <nav class="case-nav" aria-label="Case study">
+            <a href="#problem">01 Problem</a>
+            <a href="#insight">02 Insight</a>
+            <a href="#solution">03 Solution</a>
+          </nav>
+          <div class="case-copy">
+
+          <section class="case-section" id="problem">
+            <p class="case-index">01 / Problem</p>
+            <h2>A striking 3D shop still has to be easy to use.</h2>
+            <ul class="case-grid">
+              <li>
+                <h3>Design and usability</h3>
+                <p>The store had to look immersive and stay easy to move through.</p>
+              </li>
+              <li>
+                <h3>Phones and desktops</h3>
+                <p>The interface had to stay consistent across devices without dragging performance down.</p>
+              </li>
+              <li>
+                <h3>Play without clutter</h3>
+                <p>Gamification had to add energy for people who mainly came to browse and buy.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="insight">
+            <p class="case-index">02 / Insight</p>
+            <h2>Luxury can feel current if the shop is personal and playful.</h2>
+            <p>
+              Everlite pairs Senco’s jewellery with a futuristic 3D environment for a tech-comfortable audience. People explore curated pieces as 3D models, and a treasure hunt leads to rewards that can become NFTs in a loyalty program.
+            </p>
+            <ul class="case-grid">
+              <li>
+                <h3>01</h3>
+                <p>An intuitive interface for an immersive shop.</p>
+              </li>
+              <li>
+                <h3>02</h3>
+                <p>Engagement through play and rewards.</p>
+              </li>
+              <li>
+                <h3>03</h3>
+                <p>A purchase path with as little friction as possible.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="solution">
+            <p class="case-index">03 / Solution</p>
+            <h2>Two ways through the same store.</h2>
+            <div class="case-stack">
+              <article class="case-block">
+                <h3>Shop, or hunt</h3>
+                <p>One path is a walk through the store: browse jewellery and try pieces on an avatar. The other is a treasure hunt for missing jewellery, which unlocks coupons and rewards.</p>
+              </article>
+              <article class="case-block">
+                <h3>Arrive, then choose a face</h3>
+                <p>Login can be a phone number or a guest visit, so people can get in quickly. After that they pick an avatar, which makes the store feel like theirs.</p>
+              </article>
+              <article class="case-block">
+                <h3>A guide on the homepage</h3>
+                <p>An information button explains how to move through the store, join the treasure hunt, and claim rewards.</p>
+              </article>
+              <article class="case-block">
+                <h3>Treasure, wallet, cart</h3>
+                <p>Empty jewellery silhouettes are there to be identified. Rewards land in an in-game wallet as coupons and purchase details, minted as NFTs on Polygon. The cart opens from the homepage, and each item can expand for the description, discount, and certificate of authenticity.</p>
+              </article>
+              <article class="case-block">
+                <h3>Look closer, then try it on</h3>
+                <p>A piece can open into a zoomed 3D view with specs and price, and it can be turned a full circle. Virtual try-on uses a photo. Add to cart stays in the store. Buy now continues to the main Senco checkout.</p>
+              </article>
+              <article class="case-block">
+                <h3>Aura, and the visual system</h3>
+                <p>Aura meets people at the door, explains the shop and the hunt, and can be called back with the E key. The style guide pairs a serif display face, Yeseva One, with Noto Sans for reading and buttons, on a purple and pink palette with green and red for success and error.</p>
+              </article>
+            </div>
+          </section>
+
+          <p class="case-close">
+            <a href="./#work">All selected work</a>
+          </p>
+          </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -3,6 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
     <title>Vaishnavi Sivaramakrishnan</title>
     <meta
       name="description"
@@ -11,248 +47,360 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=tabend" />
   </head>
   <body>
     <div class="app">
-      <aside class="sidebar">
-        <a class="brand" href="./">
-          <img
-            class="avatar"
-            src="assets/mascot.png"
-            alt=""
-            width="28"
-            height="28"
-          />
-          <span>Vaishnavi</span>
-        </a>
-
-        <nav class="nav" aria-label="Pages">
-          <a href="./" aria-current="page">
-            <span class="nav-icon" aria-hidden="true">👋</span>
-            Home
-          </a>
-          <a href="#work">
-            <span class="nav-icon" aria-hidden="true">🗂️</span>
-            Projects
-          </a>
-          <a
-            href="https://vaishportfolio.framer.website/about-me"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="nav-icon" aria-hidden="true">✏️</span>
-            About
-          </a>
-        </nav>
-
-        <nav class="nav nav-foot" aria-label="Contact">
-          <a
-            href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Resume
-            <span class="external" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/vaishnavi-sivaramakrishnan-15757b174/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-            <span class="external" aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </aside>
-
       <main>
-        <article class="page">
-          <div class="page-icon" aria-hidden="true">👋</div>
-          <h1>Vaishnavi Sivaramakrishnan</h1>
-          <p class="lede">
-            UX/UI designer with a background in architecture. HCI at University
-            College Dublin.
-          </p>
-
-          <dl class="props">
-            <div class="prop">
-              <dt>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <circle cx="8" cy="5.2" r="2.2" />
-                  <path d="M3.2 13.2c.6-2.3 2.4-3.4 4.8-3.4s4.2 1.1 4.8 3.4" />
-                </svg>
-                Role
-              </dt>
-              <dd>UX/UI Designer</dd>
-            </div>
-            <div class="prop">
-              <dt>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 14.2s4.2-3.5 4.2-6.7a4.2 4.2 0 1 0-8.4 0c0 3.2 4.2 6.7 4.2 6.7z" />
-                  <circle cx="8" cy="7.4" r="1.3" />
-                </svg>
-                Based in
-              </dt>
-              <dd>India</dd>
-            </div>
-            <div class="prop">
-              <dt>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 1.8l1.3 3.4 3.6.3-2.7 2.3.8 3.5L8 9.6 4.9 11.3l.8-3.5L3 5.5l3.6-.3L8 1.8z" />
-                </svg>
-                Focus
-              </dt>
-              <dd>Product, UX, UI</dd>
-            </div>
-          </dl>
-
-          <div class="callout">
-            <p>
-              I craft user-centred experiences, engaging user interfaces &amp;
-              effective solutions to user pain points.
-            </p>
+        <article class="page" id="top">
+          <div class="hero-bar">
+              <a class="brand" href="./">
+                <img
+                  class="avatar is-ready"
+                  src="assets/avatar.png?v=portrait2"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span>Vaishnavi’s folio</span>
+              </a>
+              <nav class="hero-nav" aria-label="Pages">
+                <a href="./" aria-current="page">Home</a>
+                <a href="#work">Projects</a>
+                <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+              </nav>
+              <a class="talk" href="#connect">Let’s connect</a>
           </div>
 
-          <h2 id="work">Selected work</h2>
-          <div class="table-wrap">
-            <table aria-labelledby="work">
-              <thead>
-                <tr>
-                  <th scope="col">Name</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
+          <section class="hero" aria-label="Introduction">
+            <h1 class="hero-quote">Welcome to an overthinker’s abode</h1>
+
+            <div class="stage" id="stage">
+              <canvas
+                id="c"
+                aria-describedby="mascot-tip"
+                aria-label="Interactive 3D mascot. It follows your cursor. Click it to make it jump."
+              ></canvas>
+              <p class="mascot-tip" id="mascot-tip" role="tooltip">vaishnavi here</p>
+              <div role="tablist" aria-label="Choose who you are">
+                <button class="tab t0" type="button" role="tab" data-k="hiring" aria-selected="true">
+                  <svg class="tico tico-hire" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <defs>
+                      <radialGradient id="clay-skin" cx="32%" cy="28%" r="72%">
+                        <stop offset="0" stop-color="#ffe4cf" />
+                        <stop offset="1" stop-color="#e7a67d" />
+                      </radialGradient>
+                      <radialGradient id="clay-teal" cx="32%" cy="22%" r="80%">
+                        <stop offset="0" stop-color="#6b554c" />
+                        <stop offset="1" stop-color="#2a211c" />
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="12" cy="28.6" rx="7.2" ry="1.6" fill="#14332e" opacity="0.22" />
+                    <path d="M4.2 25.8c.8-6.6 3.4-9.6 7.8-9.6s7 3 7.8 9.6z" fill="url(#clay-teal)" stroke="#2a211c" stroke-width="1.2" stroke-linejoin="round" />
+                    <ellipse cx="8.4" cy="18.6" rx="3.2" ry="1.3" fill="#fff" opacity="0.28" />
+                    <circle cx="12" cy="10.5" r="5.2" fill="url(#clay-skin)" stroke="#2a211c" stroke-width="1.2" />
+                    <ellipse cx="10.2" cy="8.6" rx="2.2" ry="1.2" fill="#fff" opacity="0.55" />
+                    <circle cx="23" cy="19" r="5.6" fill="#2a211c" />
+                    <path d="M20.2 19l1.8 1.9 3.6-3.8" fill="none" stroke="#fff6ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Looking to hire?</span>
+                </button>
+                <button class="tab t1" type="button" role="tab" data-k="founders">
+                  <svg class="tico tico-build" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <defs>
+                      <radialGradient id="clay-gold" cx="30%" cy="28%" r="80%">
+                        <stop offset="0" stop-color="#ffe7a3" />
+                        <stop offset="1" stop-color="#e2b23a" />
+                      </radialGradient>
+                      <radialGradient id="clay-coral" cx="30%" cy="28%" r="80%">
+                        <stop offset="0" stop-color="#ffb0a0" />
+                        <stop offset="1" stop-color="#e36a52" />
+                      </radialGradient>
+                      <radialGradient id="clay-orange" cx="30%" cy="28%" r="80%">
+                        <stop offset="0" stop-color="#ffc27a" />
+                        <stop offset="1" stop-color="#e07a28" />
+                      </radialGradient>
+                    </defs>
+                    <ellipse cx="16" cy="29.2" rx="10" ry="1.6" fill="#6a3010" opacity="0.18" />
+                    <g class="brick b1">
+                      <rect x="3" y="23.4" width="26" height="5.2" rx="2" fill="#b85a16" />
+                      <rect x="3" y="21.8" width="26" height="5.2" rx="2" fill="url(#clay-orange)" stroke="#2a211c" stroke-width="1.15" />
+                      <ellipse cx="9" cy="23.4" rx="4" ry="1" fill="#fff" opacity="0.38" />
+                    </g>
+                    <g class="brick b2">
+                      <rect x="6" y="16.4" width="20" height="5" rx="2" fill="#b84332" />
+                      <rect x="6" y="14.8" width="20" height="5" rx="2" fill="url(#clay-coral)" stroke="#2a211c" stroke-width="1.15" />
+                      <ellipse cx="11" cy="16.4" rx="3.2" ry="0.9" fill="#fff" opacity="0.38" />
+                    </g>
+                    <g class="brick b3">
+                      <rect x="9.5" y="9.4" width="13" height="4.8" rx="1.8" fill="#c4962a" />
+                      <rect x="9.5" y="7.8" width="13" height="4.8" rx="1.8" fill="url(#clay-gold)" stroke="#2a211c" stroke-width="1.15" />
+                      <ellipse cx="13.4" cy="9.2" rx="2.4" ry="0.8" fill="#fff" opacity="0.45" />
+                    </g>
+                  </svg>
+                  <span>Got something to build?</span>
+                </button>
+                <button class="tab t2" type="button" role="tab" data-k="designers">
+                  <svg class="tico tico-draw" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <defs>
+                      <radialGradient id="clay-pen" cx="28%" cy="24%" r="82%">
+                        <stop offset="0" stop-color="#ffe7a8" />
+                        <stop offset="1" stop-color="#e09a2e" />
+                      </radialGradient>
+                      <radialGradient id="clay-wood" cx="40%" cy="30%" r="80%">
+                        <stop offset="0" stop-color="#ffe0b0" />
+                        <stop offset="1" stop-color="#e0a15a" />
+                      </radialGradient>
+                    </defs>
+                    <g class="pen">
+                      <g transform="rotate(-32 16 16)">
+                        <rect x="12" y="5.6" width="8" height="15" rx="1.6" fill="url(#clay-pen)" stroke="#2a211c" stroke-width="1.15" />
+                        <polygon points="12,20.6 20,20.6 16,27.2" fill="url(#clay-wood)" />
+                        <polygon points="14.7,23.6 17.3,23.6 16,26.2" fill="#3a322c" />
+                        <rect x="12" y="5.6" width="8" height="3.1" rx="1.3" fill="#ff8fb8" />
+                        <rect x="12" y="8.5" width="8" height="1.3" fill="#f2d27a" />
+                        <ellipse cx="14.3" cy="11" rx="1.1" ry="2.8" fill="#fff" opacity="0.4" />
+                      </g>
+                    </g>
+                  </svg>
+                  <span>Designer too?</span>
+                </button>
+                <button class="tab t3" type="button" role="tab" data-k="anyone">
+                  <svg class="tico tico-eyes" viewBox="0 0 44 24" aria-hidden="true" focusable="false">
+                    <defs>
+                      <radialGradient id="clay-eye" cx="35%" cy="32%" r="70%">
+                        <stop offset="0" stop-color="#ffffff" />
+                        <stop offset="1" stop-color="#e4ddd6" />
+                      </radialGradient>
+                      <radialGradient id="clay-pupil" cx="35%" cy="30%" r="70%">
+                        <stop offset="0" stop-color="#6b5348" />
+                        <stop offset="1" stop-color="#241c18" />
+                      </radialGradient>
+                    </defs>
+                    <g class="eye">
+                      <ellipse cx="11" cy="20" rx="6.5" ry="1.4" fill="#000" opacity="0.12" />
+                      <circle cx="11" cy="11.2" r="7.2" fill="url(#clay-eye)" stroke="#3f3a36" stroke-width="1.6" />
+                      <circle class="pupil" cx="11" cy="11.6" r="2.7" fill="url(#clay-pupil)" />
+                      <circle cx="9.6" cy="9.6" r="1.15" fill="#fff" />
+                    </g>
+                    <g class="eye">
+                      <ellipse cx="33" cy="20" rx="6.5" ry="1.4" fill="#000" opacity="0.12" />
+                      <circle cx="33" cy="11.2" r="7.2" fill="url(#clay-eye)" stroke="#3f3a36" stroke-width="1.6" />
+                      <circle class="pupil" cx="33" cy="11.6" r="2.7" fill="url(#clay-pupil)" />
+                      <circle cx="31.6" cy="9.6" r="1.15" fill="#fff" />
+                    </g>
+                  </svg>
+                  <span>Just looking around?</span>
+                </button>
+              </div>
+            </div>
+
+            <section class="panel in" id="panel" aria-live="polite"></section>
+          </section>
+
+          <div class="doc">
+          <h2 id="work"><svg class="work-folder" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="folder-back" cx="34%" cy="20%" r="80%"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#c98408"/></radialGradient><radialGradient id="folder-front" cx="28%" cy="16%" r="75%"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.48" stop-color="#ffd12e"/><stop offset="1" stop-color="#e8a00f"/></radialGradient></defs><path d="M6.4 12.2h6.4l1.7-2.6h8.8c1.3 0 2.3 1 2.3 2.3v3.2H7c-1.4 0-2.4-.8-2.6-2 .1-1.1.9-1.9 2-1.9z" fill="url(#folder-back)"/><path d="M4.2 16.6h24.2c.7 0 1.2.7 1 1.4l-1.4 6.6c-.3 1.3-1.4 2.2-2.7 2.2H7.2c-1.3 0-2.4-.9-2.7-2.2l-1.3-6.6c-.2-.7.3-1.4 1-1.4z" fill="#c47f0a"/><path d="M3.4 14.4h25.2c1 0 1.7.9 1.5 1.8l-.5 2.2H2.4l-.5-2.2c-.2-.9.5-1.8 1.5-1.8z" fill="url(#folder-front)"/><ellipse cx="11" cy="16.6" rx="5.4" ry="1.5" fill="#fff" opacity="0.45"/></svg>Product and UX</h2>
+          <h2 id="recent-work" class="work-sub">What I've been up to recently</h2>
+          <ul class="files files-feature" aria-labelledby="recent-work">
+            <li>
+              <article class="file-card file-card-wide">
+                <a class="file-thumb thumb-duneolas has-cover" href="duneolas.html" aria-label="Duneolas">
+                  <img src="assets/duneolas-cover.jpg?v=cover" alt="" />
+                </a>
+                <div class="file-aside">
+                  <div class="file-heading">
+                    <span class="file-copy">
+                      <span class="file-name">Duneolas</span>
+                      <span class="file-meta">Healthcare practice management system</span>
+                    </span>
+                  </div>
+                  <p class="file-overview">A cloud practice system for Irish GP clinics, covering booking, consultations, billing, and chronic disease reviews. 20+ practices are using it.</p>
+                  <a class="file-cta" href="duneolas.html">View case study</a>
+                </div>
+              </article>
+            </li>
+          </ul>
+          <h2 id="earlier-work" class="work-sub">Previously built</h2>
+          <ul class="files files-row" aria-labelledby="earlier-work">
+                <li>
                     <a
-                      class="row-link"
+                      class="file-card"
                       href="https://vaishportfolio.framer.website/docit"
                       target="_blank"
                       rel="noopener noreferrer"
-                    >
-                      <span class="row-icon" aria-hidden="true">🏥</span>
-                      <span class="row-text">
-                        <span class="row-name">Enhancing Docit</span>
-                        <span class="row-desc">
-                          A user-centred redesign of the hospital task
-                          management system in Ireland, HCI project 2024.
+                      >
+                      <span class="card-tip" aria-hidden="true">view case study</span>
+                      <span class="file-thumb thumb-docit">
+                        <span class="file-mark" aria-hidden="true"></span>
+                        <span class="file-cover-title" aria-hidden="true">Enhancing Docit</span>
+                      </span>
+                      <span class="file-foot">
+                        <span class="file-badge" aria-hidden="true"><span class="row-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" focusable="false">
+                          <rect x="3" y="11" width="26" height="17" rx="2" fill="#f2f6fb" />
+                          <rect x="3" y="11" width="26" height="3.4" rx="1" fill="#d7e2ee" />
+                          <rect x="11" y="3" width="10" height="9" rx="1.4" fill="#e23d3d" />
+                          <rect x="14.7" y="4.4" width="2.6" height="6.2" rx="0.5" fill="#fff" />
+                          <rect x="12.6" y="6.2" width="6.8" height="2.6" rx="0.5" fill="#fff" />
+                          <rect x="6.2" y="16.4" width="5.2" height="4" rx="0.5" fill="#4f9fe6" />
+                          <rect x="13.4" y="16.4" width="5.2" height="4" rx="0.5" fill="#4f9fe6" />
+                          <rect x="20.6" y="16.4" width="5.2" height="4" rx="0.5" fill="#4f9fe6" />
+                          <rect x="13.2" y="22.2" width="5.6" height="5.8" rx="0.5" fill="#7f9bb6" />
+                        </svg>
+                      </span></span>
+                        <span class="file-copy">
+                          <span class="file-name">Enhancing Docit</span>
+                          <span class="file-meta">Healthcare, HCI · Academic · 2024</span>
+                          <span class="file-desc">A user-centred redesign of the hospital task
+                        management system in Ireland, HCI project 2024.</span>
                         </span>
                       </span>
                     </a>
-                  </td>
-                  <td data-label="Type">Healthcare, HCI</td>
-                  <td data-label="Status">Academic · 2024</td>
-                </tr>
-                <tr>
-                  <td>
+                </li>
+                <li>
                     <a
-                      class="row-link"
-                      href="https://vaishportfolio.framer.website/Ping-Books---Pitch"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span class="row-icon" aria-hidden="true">📚</span>
-                      <span class="row-text">
-                        <span class="row-name">Ping Books</span>
-                        <span class="row-desc">
-                          A haven for book lovers to lend, borrow, and discover
-                          new reads within the neighbourhood.
+                      class="file-card"
+                      href="senco.html"
+                      >
+                      <span class="card-tip" aria-hidden="true">view case study</span>
+                      <span class="file-thumb thumb-senco has-cover">
+                        <img src="assets/senco-cover.jpg?v=landing" alt="" />
+                      </span>
+                      <span class="file-foot">
+                        <span class="file-badge file-badge-senco" aria-hidden="true">
+                          <img src="assets/icons/senco-pendant.png?v=gem" alt="" width="24" height="24" />
+                        </span>
+                        <span class="file-copy">
+                          <span class="file-name">Senco Virtual Store</span>
+                          <span class="file-meta">Website · Live · Freelance</span>
+                          <span class="file-desc">An immersive metaverse jewellery store offering a
+                        gamified shopping experience.</span>
                         </span>
                       </span>
                     </a>
-                  </td>
-                  <td data-label="Type">Product ideation</td>
-                  <td data-label="Status">Academic</td>
-                </tr>
-                <tr>
-                  <td>
+                </li>
+                <li>
                     <a
-                      class="row-link"
-                      href="https://vaishportfolio.framer.website/earthhub"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span class="row-icon" aria-hidden="true">🌍</span>
-                      <span class="row-text">
-                        <span class="row-name">EarthHUB</span>
-                        <span class="row-desc">
-                          An immersive VR gaming experience designed to teach
-                          sustainability to students worldwide.
-                        </span>
-                      </span>
-                    </a>
-                  </td>
-                  <td data-label="Type">Virtual reality</td>
-                  <td data-label="Status">Academic</td>
-                </tr>
-                <tr>
-                  <td>
-                    <a
-                      class="row-link"
-                      href="https://vaishportfolio.framer.website/senco-virtual-store"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span class="row-icon" aria-hidden="true">💎</span>
-                      <span class="row-text">
-                        <span class="row-name">Senco Virtual Store</span>
-                        <span class="row-desc">
-                          An immersive metaverse jewellery store offering a
-                          gamified shopping experience.
-                        </span>
-                      </span>
-                    </a>
-                  </td>
-                  <td data-label="Type">Website</td>
-                  <td data-label="Status">Live · Freelance</td>
-                </tr>
-                <tr>
-                  <td>
-                    <a
-                      class="row-link"
+                      class="file-card"
                       href="https://vaishportfolio.framer.website/celio"
                       target="_blank"
                       rel="noopener noreferrer"
-                    >
-                      <span class="row-icon" aria-hidden="true">🛍️</span>
-                      <span class="row-text">
-                        <span class="row-name">Celio × Emiway Bantai</span>
-                        <span class="row-desc">
-                          An exclusive storefront for collectables and
-                          merchandise of Emiway Bantai.
+                      >
+                      <span class="card-tip" aria-hidden="true">view case study</span>
+                      <span class="file-thumb thumb-celio has-cover">
+                        <img src="assets/celio-cover.jpg?v=frame" alt="" />
+                      </span>
+                      <span class="file-foot">
+                        <span class="file-badge" aria-hidden="true"><span class="row-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" focusable="false">
+                          <rect x="15" y="11" width="12" height="15" rx="2" fill="#f0b429" />
+                          <path d="M18.2 11c0-3 1.6-5 3-5s3 2 3 5" fill="none" stroke="#c48a10" stroke-width="1.8" stroke-linecap="round" />
+                          <rect x="5" y="12.4" width="13" height="15" rx="2" fill="#e85a9b" />
+                          <path d="M8.2 12.4c0-3.2 1.8-5.2 3.4-5.2s3.4 2 3.4 5.2" fill="none" stroke="#b83a74" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                      </span></span>
+                        <span class="file-copy">
+                          <span class="file-name">Celio × Emiway Bantai</span>
+                          <span class="file-meta">Microsite · Live · Professional</span>
+                          <span class="file-desc">An exclusive storefront for collectables and
+                        merchandise of Emiway Bantai.</span>
                         </span>
                       </span>
                     </a>
-                  </td>
-                  <td data-label="Type">Microsite</td>
-                  <td data-label="Status">Live · Professional</td>
-                </tr>
-              </tbody>
-            </table>
+                </li>
+          </ul>
+
+          <section class="brand-section" aria-labelledby="brand">
+            <h2 id="brand"><svg class="work-folder" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="folder-back-brand" cx="34%" cy="20%" r="80%"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#c98408"/></radialGradient><radialGradient id="folder-front-brand" cx="28%" cy="16%" r="75%"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.48" stop-color="#ffd12e"/><stop offset="1" stop-color="#e8a00f"/></radialGradient></defs><path d="M6.4 12.2h6.4l1.7-2.6h8.8c1.3 0 2.3 1 2.3 2.3v3.2H7c-1.4 0-2.4-.8-2.6-2 .1-1.1.9-1.9 2-1.9z" fill="url(#folder-back-brand)"/><path d="M4.2 16.6h24.2c.7 0 1.2.7 1 1.4l-1.4 6.6c-.3 1.3-1.4 2.2-2.7 2.2H7.2c-1.3 0-2.4-.9-2.7-2.2l-1.3-6.6c-.2-.7.3-1.4 1-1.4z" fill="#c47f0a"/><path d="M3.4 14.4h25.2c1 0 1.7.9 1.5 1.8l-.5 2.2H2.4l-.5-2.2c-.2-.9.5-1.8 1.5-1.8z" fill="url(#folder-front-brand)"/><ellipse cx="11" cy="16.6" rx="5.4" ry="1.5" fill="#fff" opacity="0.45"/></svg>Branding and Visual</h2>
+            <div class="brand-board">
+              <div class="brand-board-sub">
+                <p>Get started with a template</p>
+                <div class="brand-tabs" role="tablist" aria-label="Templates">
+                  <button type="button" role="tab" aria-selected="true">All</button>
+                  <button type="button" role="tab" aria-selected="false">Branding</button>
+                  <button type="button" role="tab" aria-selected="false">Merch Designs</button>
+                  <button type="button" role="tab" aria-selected="false">Logo designs</button>
+                </div>
+              </div>
+              <ul class="brand-cards">
+                <li class="brand-card">
+                  <span class="brand-thumb brand-thumb-1" aria-hidden="true"></span>
+                  <span class="brand-card-meta"><span>Placeholder</span><span class="brand-kind brand-kind-a" aria-hidden="true"></span></span>
+                </li>
+                <li class="brand-card">
+                  <span class="brand-thumb brand-thumb-2" aria-hidden="true"></span>
+                  <span class="brand-card-meta"><span>Placeholder</span><span class="brand-kind brand-kind-b" aria-hidden="true"></span></span>
+                </li>
+                <li class="brand-card">
+                  <span class="brand-thumb brand-thumb-3" aria-hidden="true"></span>
+                  <span class="brand-card-meta"><span>Placeholder</span><span class="brand-kind brand-kind-a" aria-hidden="true"></span></span>
+                </li>
+                <li class="brand-card">
+                  <span class="brand-thumb brand-thumb-4" aria-hidden="true"></span>
+                  <span class="brand-card-meta"><span>Placeholder</span><span class="brand-kind brand-kind-b" aria-hidden="true"></span></span>
+                </li>
+                <li class="brand-card">
+                  <span class="brand-thumb brand-thumb-5" aria-hidden="true"></span>
+                  <span class="brand-card-meta"><span>Placeholder</span><span class="brand-kind brand-kind-a" aria-hidden="true"></span></span>
+                </li>
+                <li class="brand-card">
+                  <span class="brand-thumb brand-thumb-6" aria-hidden="true"></span>
+                  <span class="brand-card-meta"><span>Placeholder</span><span class="brand-kind brand-kind-b" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <footer class="site-foot" id="connect">
+            <div class="site-foot-main">
+              <div class="site-foot-copy">
+                <h2 class="site-foot-kicker">As M. Cobanli said, I believe</h2>
+                <blockquote class="quote">
+                  <p>Great design is the iteration<br>of good design.</p>
+                </blockquote>
+              </div>
+              <div class="foot-icons">
+                <a class="foot-icon foot-icon-mail" href="mailto:" aria-label="Email" data-tip="email me">
+                  <img src="assets/icons/gmail.png?v=tight" alt="" width="78" height="78" />
+                </a>
+                <a
+                  class="foot-icon foot-icon-in"
+                  href="https://www.linkedin.com/in/vaishnavi-sivaramakrishnan-15757b174/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  data-tip="view linkedin"
+                >
+                  <img src="assets/icons/linkedin.png?v=tight" alt="" width="86" height="86" />
+                </a>
+                <a
+                  class="foot-icon foot-icon-file"
+                  href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Resume"
+                  data-tip="view resume"
+                >
+                  <img src="assets/icons/resume.png?v=tight" alt="" width="84" height="84" />
+                </a>
+                <span class="card-tip icon-tip" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="site-foot-bar">
+              <p class="closing">Designed with passion, vibecoded with cursor.</p>
+              <div class="site-foot-end">
+                <a class="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </footer>
           </div>
-
-          <blockquote class="quote">
-            <p>Great design is the iteration of good design.</p>
-            <cite>M. Cobenli</cite>
-          </blockquote>
-
-          <p class="closing">
-            <a
-              href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Resume</a
-            >
-            <span>to know my full name 👻</span>
-          </p>
         </article>
       </main>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="hero.js?v=shortver"></script>
   </body>
 </html>

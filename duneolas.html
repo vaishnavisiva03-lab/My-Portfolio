@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
+    <title>Duneolas · Vaishnavi Sivaramakrishnan</title>
+    <meta
+      name="description"
+      content="Duneolas is a cloud-based practice management platform for GP practices in Ireland. 20+ practices are using it. It covers booking, consultations, billing, and chronic disease reviews."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=sections" />
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <article class="page case case-duneolas">
+          <div class="hero-bar">
+            <a class="brand" href="./">
+              <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
+              <span>Vaishnavi’s folio</span>
+            </a>
+            <nav class="hero-nav" aria-label="Pages">
+              <a href="./">Home</a>
+              <a href="./#work" aria-current="page">Projects</a>
+              <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+            </nav>
+            <a class="talk" href="./#connect">Let’s connect</a>
+          </div>
+
+          <div class="case-layout">
+          <div class="case-rail" aria-hidden="true"></div>
+          <nav class="case-nav" aria-label="Case study">
+            <a href="#overview" aria-current="true">Overview</a>
+            <a href="#problem">01 Problem</a>
+            <a href="#challenges">02 Challenges</a>
+            <a href="#approach">03 Approach</a>
+            <a href="#research">04 Research</a>
+            <a href="#outcomes">05 Outcomes</a>
+            <a href="#studies">06 Studies</a>
+          </nav>
+          <div class="case-copy">
+          <a class="case-back" href="./#work">← Selected work</a>
+          <section class="case-section case-overview" id="overview">
+          <h1>Practice software for Irish GP clinics</h1>
+          <p class="case-lead">
+            I designed the Duneolas GP practice management platform from <span class="case-mark">discovery to design</span>, a cloud-based system built for GP practices in Ireland. Grounded in conversations with doctors, nurses and practice managers, I shaped every part of the clinic day, from booking and consultations to billing and chronic disease reviews, so clinicians could work with less friction.
+          </p>
+
+          <ul class="case-labels">
+            <li>
+              <span>My role</span>
+              <strong>Research, feedback analysis, UX, UI, design system, and developer handoff</strong>
+            </li>
+            <li>
+              <span>Platform</span>
+              <strong>Cloud practice management</strong>
+            </li>
+          </ul>
+
+          <ul class="case-stats">
+            <li>
+              <strong>25+</strong>
+              <span>Modules Designed &amp; shipped</span>
+            </li>
+            <li>
+              <strong>30+</strong>
+              <span>interviews with doctors, nurses and practice managers</span>
+            </li>
+            <li>
+              <strong>20+</strong>
+              <span>practices use the platform</span>
+            </li>
+          </ul>
+          </section>
+
+          <section class="case-section" id="problem">
+            <p class="case-index">01 / Problem</p>
+            <h2>The problem and the users</h2>
+            <p>Before I designed anything, I needed to understand what was going wrong in the systems practices already used, and for whom.</p>
+            <h3 class="case-subhead">Users</h3>
+            <ul class="case-grid case-grid-2">
+              <li>
+                <h3>Doctors</h3>
+                <p>Visits, prescribing, referrals</p>
+              </li>
+              <li>
+                <h3>Nurses</h3>
+                <p>Visits, immunisations, results</p>
+              </li>
+              <li>
+                <h3>Admin and practice managers</h3>
+                <p>Booking, payments, reports</p>
+              </li>
+              <li>
+                <h3>Duneolas team</h3>
+                <p>Control parts of the system</p>
+              </li>
+            </ul>
+            <h3 class="case-subhead">Problems</h3>
+            <ul class="case-grid case-grid-2">
+              <li>
+                <h3>Dated look and feel</h3>
+                <p>Systems that feel 20+ years old</p>
+              </li>
+              <li>
+                <h3>Scattered, cluttered information</h3>
+                <p>Too many tabs, or too much on one page</p>
+              </li>
+              <li>
+                <h3>Locked pop-ups</h3>
+                <p>Closing one loses the user’s work</p>
+              </li>
+              <li>
+                <h3>Data isn’t put to good use</h3>
+                <p>Not brought to doctors when needed</p>
+              </li>
+            </ul>
+            <p>Solving these problems for all of these users became my challenge.</p>
+            <div class="case-stack">
+              <article class="case-block">
+                <h3>Modern, but familiar enough to switch to</h3>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-section" id="challenges">
+            <p class="case-index">02 / Challenges</p>
+            <h2>The challenges</h2>
+            <p>Practices had used the same legacy systems for 15 years or more. That created challenges at two levels: for the users, and for me as the designer.</p>
+            <h3 class="case-subhead">User level: what staff needed</h3>
+            <ul class="case-grid">
+              <li>
+                <h3>Familiar enough to switch</h3>
+                <p>I kept the layout close to what staff already know.</p>
+              </li>
+              <li>
+                <h3>Modern and uncluttered</h3>
+                <p>I aimed for simple, intuitive navigation and a cleaner look.</p>
+              </li>
+              <li>
+                <h3>Function before style</h3>
+                <p>I put practicality and ease of use first, and never traded working substance for looks.</p>
+              </li>
+              <li>
+                <h3>Built around daily jobs</h3>
+                <p>I put what a user needs for the task in front of them, on the same page, so the workflow isn’t interrupted.</p>
+              </li>
+              <li>
+                <h3>A pleasure to use</h3>
+                <p>I wanted software that relieves stress instead of adding to it, so I shaped it with input from doctors through to admin staff.</p>
+              </li>
+            </ul>
+            <h3 class="case-subhead">Designer level: what I had to solve</h3>
+            <ul class="case-grid">
+              <li>
+                <h3>Keeping the system consistent</h3>
+                <p>One design language and the same flow patterns across every module, so a user who learns one area can use the rest.</p>
+              </li>
+              <li>
+                <h3>Making data-heavy screens readable</h3>
+                <p>Patient records, tables and results hold a lot of information. Because the product is built around an intelligent electronic health record, I had to show that data clearly and make it useful, without clutter.</p>
+              </li>
+              <li>
+                <h3>Prioritising a very large scope</h3>
+                <p>With so many modules and one designer, I had to decide what to design first and where an existing pattern could be reused.</p>
+              </li>
+              <li>
+                <h3>Designing for several roles</h3>
+                <p>Doctors, nurses and admin staff need different things from the same system, so each role had to feel right without splitting the product.</p>
+              </li>
+              <li>
+                <h3>Learning a complex domain</h3>
+                <p>Irish GP rules, claims and chronic disease programmes had to be understood well enough to design for them.</p>
+              </li>
+              <li>
+                <h3>Deciding with incomplete information</h3>
+                <p>I made early decisions and improved them through feedback, which suited our lean approach.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="case-section" id="approach">
+            <p class="case-index">03 / Approach</p>
+            <h2>My approach</h2>
+            <p>We were a very small team and worked lean: make it exist, then make it better. I worked closely with the product manager, and we involved stakeholders at every stage.</p>
+            <ul class="case-grid">
+              <li>
+                <h3>Interview doctors</h3>
+                <p>Semi-structured, about current systems.</p>
+              </li>
+              <li>
+                <h3>Map pain points</h3>
+                <p>Affinity mapping of the common themes.</p>
+              </li>
+              <li>
+                <h3>Write requirements</h3>
+                <p>Final doc from the themes.</p>
+              </li>
+              <li>
+                <h3>Design first draft</h3>
+                <p>Screens for one module.</p>
+              </li>
+              <li>
+                <h3>Review with clients</h3>
+                <p>Feedback on the draft.</p>
+              </li>
+              <li>
+                <h3>Hand off to dev</h3>
+                <p>Specs and flows for the developers.</p>
+              </li>
+            </ul>
+            <p>Repeat until the module is final. I did every step, with the product manager joining for the interviews and the requirements. Stakeholders are involved at every stage.</p>
+            <h3 class="case-subhead">In more detail</h3>
+            <div class="case-split">
+              <div>
+                <h3 class="case-subhead">Research approach</h3>
+                <ol class="case-ol">
+                  <li><strong>Review the existing systems.</strong> A heuristic review of how they work today and where they fall short.</li>
+                  <li><strong>Talk to doctors.</strong> Semi-structured interviews about their jobs and the systems they use.</li>
+                  <li><strong>Analyse the work.</strong> Task analysis of the key workflows.</li>
+                  <li><strong>Find the themes.</strong> Affinity mapping, then pain-point mapping.</li>
+                  <li><strong>Write the requirements.</strong> Finalised from those themes.</li>
+                </ol>
+              </div>
+              <div>
+                <h3 class="case-subhead">Design approach</h3>
+                <ol class="case-ol">
+                  <li><strong>Tier the modules by risk.</strong> Core, high-risk modules get the full cycle, pattern-driven ones reuse existing layouts, and low-risk ones get a quick check.</li>
+                  <li><strong>Design the spine first.</strong> Navigation, patient header, chart and shared components, then the modules built on top.</li>
+                  <li><strong>Map the information architecture.</strong> For every module, I started from the structure of the existing system and added the proposed features in the right places.</li>
+                  <li><strong>Use the same loop for every module.</strong> A short brief, flow, low-fidelity draft, client review, high-fidelity design and handoff, repeated until final.</li>
+                  <li><strong>Define “done”.</strong> Roles, empty, error and loading states, the data-heavy view, accessibility, and a check against the design system.</li>
+                  <li><strong>Protect consistency.</strong> Add a new pattern only when an existing one can’t do the job.</li>
+                  <li><strong>Keep a decision log.</strong> One line each for the decision, the options and the reason.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-section" id="research">
+            <p class="case-index">04 / Research</p>
+            <h2>Research-led conclusions</h2>
+            <p>Each finding led to a layout decision.</p>
+            <div class="case-stack">
+              <article class="case-block case-pair">
+                <div>
+                  <h3>What I found</h3>
+                  <p>Staff already know a side navigation list from the systems they use today.</p>
+                </div>
+                <div>
+                  <h3>What I concluded</h3>
+                  <p>Keep a side navigation bar so switching feels familiar.</p>
+                </div>
+              </article>
+              <article class="case-block case-pair">
+                <div>
+                  <h3>What I found</h3>
+                  <p>Tabbed navigation encourages many open tabs, which can slow a cloud app, and forces users to switch back and forth.</p>
+                </div>
+                <div>
+                  <h3>What I concluded</h3>
+                  <p>Use fewer tabs, with one click to open a new browser tab when needed.</p>
+                </div>
+              </article>
+              <article class="case-block case-pair">
+                <div>
+                  <h3>What I found</h3>
+                  <p>Small pop-ups locked users in, so checking other information meant closing the pop-up and losing their work.</p>
+                </div>
+                <div>
+                  <h3>What I concluded</h3>
+                  <p>Turn those tasks, like issuing a prescription, into full pages with the information users need on the same page.</p>
+                </div>
+              </article>
+              <article class="case-block case-pair">
+                <div>
+                  <h3>What I found</h3>
+                  <p>Users sometimes need information from outside the page they are on.</p>
+                </div>
+                <div>
+                  <h3>What I concluded</h3>
+                  <p>Put quick tools in a top bar: patient search, tasks, messages and clinical calculators.</p>
+                </div>
+              </article>
+              <article class="case-block case-pair">
+                <div>
+                  <h3>What I found</h3>
+                  <p>Each role needs to see at a glance what is due.</p>
+                </div>
+                <div>
+                  <h3>What I concluded</h3>
+                  <p>Open on a home page with role-based KPIs, a workflow list with counts and a notifications feed.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-section" id="outcomes">
+            <p class="case-index">05 / Outcomes</p>
+            <h2>Outcomes and reflection</h2>
+            <p>What came out of the work, and what I took from it.</p>
+            <div class="case-stack">
+              <article class="case-block">
+                <h3>What I learned</h3>
+                <p>Make it exist, then make it better. Putting a first draft in front of clients early let their feedback shape every module.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-section" id="studies">
+            <p class="case-index">06 / Studies</p>
+            <h2>Deep dives</h2>
+            <p>Three deep dives into how I worked through the hardest problems. They are protected under NDA.</p>
+            <ul class="case-grid">
+              <li>
+                <h3>Patient Chart</h3>
+                <p>Protected under NDA.</p>
+              </li>
+              <li>
+                <h3>CDM</h3>
+                <p>Chronic Disease Management. Protected under NDA.</p>
+              </li>
+              <li>
+                <h3>Design system</h3>
+                <p>Protected under NDA.</p>
+              </li>
+            </ul>
+          </section>
+
+          <p class="case-close">
+            <a href="./#work">All selected work</a>
+          </p>
+          </div>
+          </div>
+        </article>
+      </main>
+    </div>
+    <script>
+      (function () {
+        var nav = document.querySelector(".case-duneolas .case-nav");
+        if (!nav) return;
+        var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+        var sections = links.map(function (link) {
+          return document.querySelector(link.getAttribute("href"));
+        }).filter(Boolean);
+
+        function setCurrent(id) {
+          links.forEach(function (link) {
+            if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        }
+
+        function update() {
+          var marker = Math.min(window.innerHeight * 0.35, 220);
+          var current = sections[0];
+          sections.forEach(function (section) {
+            var rect = section.getBoundingClientRect();
+            if (rect.top <= marker && rect.bottom > marker) current = section;
+          });
+          var root = document.scrollingElement || document.documentElement;
+          var atEnd = root.scrollTop + window.innerHeight >= root.scrollHeight - 8;
+          if (atEnd) current = sections[sections.length - 1];
+          if (current) setCurrent(current.id);
+        }
+
+        var frame = 0;
+        function onScroll() {
+          if (frame) return;
+          frame = requestAnimationFrame(function () {
+            frame = 0;
+            update();
+          });
+        }
+
+        update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+      })();
+    </script>
+  </body>
+</html>
