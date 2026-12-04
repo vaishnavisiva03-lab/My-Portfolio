@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
+    <title>Drops by Polygon · Vaishnavi Sivaramakrishnan</title>
+    <meta
+      name="description"
+      content="Branding for Drops by Polygon: a merch identity built from a hexagon, a package, and the letter S."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=drops" />
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <article class="page case">
+          <div class="hero-bar">
+            <a class="brand" href="./">
+              <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
+              <span>Vaishnavi’s folio</span>
+            </a>
+            <nav class="hero-nav" aria-label="Pages">
+              <a href="./">Home</a>
+              <a href="./#work">Projects</a>
+              <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+            </nav>
+            <a class="talk" href="./#connect">Let’s connect</a>
+          </div>
+
+          <a class="case-back" href="./#brand">← Branding and visual</a>
+          <h1>Drops by Polygon</h1>
+          <p class="case-lead">
+            A merch brand for Polygon, made to feel like a culture rather than a network. The mark joins a hexagon, a drop package, and the letter S. Clash Grotesk, a purple, gold, and pink palette, and a set of 3D forms carry that idea from the logo through clothing, stickers, and the Drop Zone, under the line #paintitpurple.
+          </p>
+
+          <div class="drops-gallery">
+            <figure>
+              <img src="assets/drops/cover.jpg" alt="A purple pegboard Drop Zone hung with hoodies, caps, sneakers, and boxes, with the Drops by Polygon logo." />
+            </figure>
+            <div class="drops-pair">
+              <figure>
+                <img src="assets/drops/logo.jpg" alt="Drops by Polygon logo lockups in black, yellow on purple, white on pink, white on charcoal, and white on gold." />
+              </figure>
+              <figure>
+                <img src="assets/drops/mark.jpg" alt="How the mark is built: a hexagon, a drop package, and the letter S." />
+              </figure>
+            </div>
+            <figure>
+              <img src="assets/drops/movement.jpg" alt="A character in a hoodie and sneakers beside the line Making Polygon a cultural movement." />
+            </figure>
+            <div class="drops-pair">
+              <figure>
+                <img src="assets/drops/hashtag.jpg" alt="Shopping bags, shoe boxes, and sneakers above the hashtag #paintitpurple." />
+              </figure>
+              <figure>
+                <img src="assets/drops/dropzone.jpg" alt="A lilac scene with a phone storefront labeled Drop Zone, surrounded by clothes, bags, and a cart." />
+              </figure>
+            </div>
+            <figure>
+              <img src="assets/drops/wordmark.jpg" alt="Outlined letters spelling DROPS. on a purple hexagon pattern, framed by pink, gold, and lilac shapes." />
+            </figure>
+            <div class="drops-pair">
+              <figure>
+                <img src="assets/drops/typeface.jpg" alt="Typeface title card for Clash Grotesk, a sans serif font, on purple." />
+              </figure>
+              <figure>
+                <img src="assets/drops/typography.jpg" alt="Clash Grotesk specimen on pink, with alphabets, bold headings, and medium body text." />
+              </figure>
+            </div>
+            <figure>
+              <img src="assets/drops/colours.jpg" alt="Colour palette: purple #601CBF, gold #FBB501, pink #F959B3, blue #5A1BFF, lilac #9A61EB, off-white #F8F8F8, and charcoal #333333." />
+            </figure>
+            <div class="drops-pair">
+              <figure>
+                <img src="assets/drops/stickers.jpg" alt="A clear tote of purple, pink, and gold balls covered in stickers, on a yellow background." />
+              </figure>
+              <figure>
+                <img src="assets/drops/hoodie.jpg" alt="A white and purple hoodie with the Drops mark, beside the line Drop it like its hot." />
+              </figure>
+            </div>
+            <div class="drops-pair">
+              <figure>
+                <img src="assets/drops/forms-a.jpg" alt="3D brand forms: a purple diamond, a pink ribbed disc, stacked rings, and gold tubes." />
+              </figure>
+              <figure>
+                <img src="assets/drops/forms-b.jpg" alt="A sneaker lifted by neon DROP balloons, with a pink disc, a purple gem, and a gold geometric form." />
+              </figure>
+            </div>
+            <div class="drops-pair">
+              <figure>
+                <img src="assets/drops/explorations.jpg" alt="Three colour explorations of the Drops mark on a dark background." />
+              </figure>
+              <figure>
+                <img src="assets/drops/marks.jpg" alt="Three white Drops logo variations on a purple gradient." />
+              </figure>
+            </div>
+            <figure>
+              <img src="assets/drops/social.jpg" alt="A character in a Drops hoodie beside two social posts showing the hoodie and a second character." />
+            </figure>
+            <figure>
+              <img src="assets/drops/looks.jpg" alt="Three characters wearing black, cream, and dark Drops hoodies with the infinity mark." />
+            </figure>
+            <figure>
+              <img src="assets/drops/lockup.jpg" alt="The white Drops logo on a pink geometric shape against a purple pattern." />
+            </figure>
+          </div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
+    <title>Saas Boomi · Vaishnavi Sivaramakrishnan</title>
+    <meta
+      name="description"
+      content="Merch for Saas Boomi: t-shirts, tote bags, stickers, a scratch pad, a coffee set, and a merch box."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=tee27" />
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <article class="page case">
+          <div class="hero-bar">
+            <a class="brand" href="./">
+              <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
+              <span>Vaishnavi’s folio</span>
+            </a>
+            <nav class="hero-nav" aria-label="Pages">
+              <a href="./">Home</a>
+              <a href="./#work">Projects</a>
+              <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+            </nav>
+            <a class="talk" href="./#connect">Let’s connect</a>
+          </div>
+
+          <a class="case-back" href="./#brand">← Branding and visual</a>
+          <h1>Saas Boomi</h1>
+          <p class="case-lead">
+            A merch set for Saas Boomi. T-shirts, tote bags, stickers, a scratch pad, a coffee set, and a merch box share the black, gold, and green prints.
+          </p>
+
+          <figure class="merch-board">
+            <img src="assets/boomi/board.jpg?v=tee26" alt="Saas Boomi merch board: t-shirts, tote bags, stickers, a scratch pad, a coffee set, and a merch box." />
+          </figure>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

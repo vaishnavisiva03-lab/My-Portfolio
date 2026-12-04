@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
+    <title>Polygon Founder Kit · Vaishnavi Sivaramakrishnan</title>
+    <meta
+      name="description"
+      content="A Polygon founder merch kit: shirts, a hoodie, a bomber, and the smaller pieces that travel with it."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=kit5" />
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <article class="page case">
+          <div class="hero-bar">
+            <a class="brand" href="./">
+              <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
+              <span>Vaishnavi’s folio</span>
+            </a>
+            <nav class="hero-nav" aria-label="Pages">
+              <a href="./">Home</a>
+              <a href="./#work">Projects</a>
+              <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+            </nav>
+            <a class="talk" href="./#connect">Let’s connect</a>
+          </div>
+
+          <a class="case-back" href="./#brand">← Branding and visual</a>
+          <h1>Polygon Founder Kit</h1>
+          <p class="case-lead">
+            A founder kit for Polygon, made for Sandeep Nailwal. Shirts, a hoodie, sweatpants, and a bomber carry the builder marks, and the rest of the kit is what travels with you: a mug, a bottle, a tote, stickers, a pennant, ear plugs. Black, purple, and #paintitpurple run through all of it.
+          </p>
+
+          <div class="merch-block">
+            <div class="merch-grid">
+              <figure class="wide"><img src="assets/kiet/cover.jpg?v=deck3" alt="Polygon merch founder kit title on a purple liquid background." /></figure>
+            </div>
+          </div>
+
+          <section class="merch-focus">
+            <h2>T-shirt</h2>
+            <div class="merch-stage">
+              <figure><img src="assets/kiet/tshirt-04-mock.jpg?v=deck3" alt="Front and back of a black builder t-shirt for Sandeep Nailwal." /></figure>
+            </div>
+          </section>
+
+          <section class="merch-focus">
+            <h2>Hoodie</h2>
+            <div class="merch-stage">
+              <figure><img src="assets/kiet/hoodie-02.jpg?v=deck3" alt="Front, back, and side of a black Polygon hoodie." /></figure>
+              <figure><img src="assets/kiet/hoodie-01-mock.jpg?v=deck3" alt="Close view of the builder graphic on the back of the hoodie." /></figure>
+            </div>
+          </section>
+
+          <section class="merch-focus">
+            <h2>Sweatpants</h2>
+            <div class="merch-stage">
+              <figure><img src="assets/kiet/sweatpants-01-mock.jpg?v=deck3" alt="Black sweatpants with a purple hexagon line down the leg." /></figure>
+              <figure><img src="assets/kiet/sweatpants-02.jpg?v=deck3" alt="Three views of the black sweatpants." /></figure>
+            </div>
+          </section>
+
+          <section class="merch-focus">
+            <h2>Bomber jacket</h2>
+            <div class="merch-stage">
+              <figure><img src="assets/kiet/bomber-02.jpg?v=deck3" alt="Front and side views of a black bomber jacket with purple patches." /></figure>
+            </div>
+          </section>
+
+          <section class="merch-rest">
+            <h2>Also in the kit</h2>
+            <div class="merch-grid">
+              <figure>
+                <img src="assets/kiet/tshirt-01-mock.jpg?v=deck3" alt="White and purple t-shirts with an I love Web3 graphic." />
+                <figcaption>T-shirt</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/tshirt-02-mock.jpg?v=deck3" alt="Front and back of a purple t-shirt with an LFG graphic." />
+                <figcaption>T-shirt</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/tshirt-03-mock.jpg?v=deck3" alt="Front and back of a dark t-shirt with an iridescent hand." />
+                <figcaption>T-shirt</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/tote-01.jpg?v=deck4" alt="A white tote with a heart graphic beside a purple tote with the paint it purple graphic." />
+                <figcaption>Tote bag</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/bookmarks-01.jpg?v=deck3" alt="A ticket bookmark to the moon, passenger Sandeep Nailwal." />
+                <figcaption>Bookmarks</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/stickers-01.jpg?v=deck3" alt="Holographic Polygon stickers, including LFG, Degen, and Made in Web3." />
+                <figcaption>Stickers</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/mug-01.jpg?v=deck4" alt="A white cold mug and a purple hot mug, labeled Cold and Hot." />
+                <figcaption>Thermal mug</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/laptop-sleeve-01.jpg?v=deck4" alt="Three purple laptop sleeves with a white repeating mark." />
+                <figcaption>Laptop sleeve</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/pillow-01.jpg?v=deck3" alt="A black Polygon neck pillow beside a neon infinity-mark light." />
+                <figcaption>Neck pillow and neon</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/diary-01.jpg?v=deck3" alt="A black magnetic-flap diary with the builder graphic." />
+                <figcaption>Diary</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/bottle-01.jpg?v=deck3" alt="Black Polygon bottles and purple bottles in a repeating sleeve." />
+                <figcaption>Bottle</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/backpack-01.jpg?v=deck3" alt="A black backpack with a purple repeating mark on the front pocket." />
+                <figcaption>Backpack</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/slides-01.jpg?v=deck3" alt="Black and purple slides with Polygon on the strap." />
+                <figcaption>Slides</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/earplugs-01.jpg?v=deck3" alt="Purple ear plugs in a black case printed with Polygon." />
+                <figcaption>Ear plugs</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/kiet/pennant-01.jpg?v=deck3" alt="A purple baseball pennant with the Polygon mark." />
+                <figcaption>Pennant</figcaption>
+              </figure>
+            </div>
+          </section>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
