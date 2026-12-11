@@ -55,7 +55,7 @@
   <body>
     <div class="app">
       <main>
-        <article class="page case case-duneolas">
+        <article class="page case case-duneolas" id="top">
           <div class="hero-bar">
             <a class="brand" href="./">
               <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
@@ -64,9 +64,9 @@
             <nav class="hero-nav" aria-label="Pages">
               <a href="./">Home</a>
               <a href="./#work" aria-current="page">Projects</a>
-              <a href="https://vaishportfolio.framer.website/about-me" target="_blank" rel="noopener noreferrer">About</a>
+              <a href="about.html">About</a>
             </nav>
-            <a class="talk" href="./#connect">Let’s connect</a>
+            <a class="talk" href="#connect">Let’s connect</a>
           </div>
 
           <div class="case-layout">
@@ -374,6 +374,49 @@
           </p>
           </div>
           </div>
+
+          <footer class="site-foot" id="connect">
+            <div class="site-foot-main">
+              <div class="site-foot-copy">
+                <h2 class="site-foot-kicker">As M. Cobanli said, I believe</h2>
+                <blockquote class="quote">
+                  <p>Great design is the iteration<br>of good design.</p>
+                </blockquote>
+              </div>
+              <div class="foot-icons">
+                <a class="foot-icon foot-icon-mail" href="mailto:vaishnavisiva03@gmail.com" aria-label="Email me at vaishnavisiva03@gmail.com" data-tip="email me · vaishnavisiva03@gmail.com">
+                  <img src="assets/icons/gmail.png?v=tight" alt="" width="78" height="78" />
+                </a>
+                <a
+                  class="foot-icon foot-icon-in"
+                  href="https://www.linkedin.com/in/vaishnavi-sivaramakrishnan-15757b174/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  data-tip="view linkedin"
+                >
+                  <img src="assets/icons/linkedin.png?v=tight" alt="" width="86" height="86" />
+                </a>
+                <a
+                  class="foot-icon foot-icon-file"
+                  href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Resume"
+                  data-tip="view resume"
+                >
+                  <img src="assets/icons/resume.png?v=tight" alt="" width="84" height="84" />
+                </a>
+                <span class="card-tip icon-tip" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="site-foot-bar">
+              <p class="closing">Designed with passion, vibecoded with cursor.</p>
+              <div class="site-foot-end">
+                <a class="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </footer>
         </article>
       </main>
     </div>
@@ -420,5 +463,6 @@
         window.addEventListener("resize", onScroll);
       })();
     </script>
+    <script src="portfolio-tooltips.js" defer></script>
   </body>
 </html>

@@ -857,7 +857,10 @@ render();
   let phase = "idle";
   let fly = null;
   let zoom = null;
-  let lastWheel = 0;
+  let lastWheel = -Infinity;
+  let lastWheelDelta = 0;
+  let halfStartedAt = 0;
+  let momentumIsFading = false;
   let opened = false;
   let stageEl = null;
   let source = null;
@@ -1095,22 +1098,38 @@ render();
   window.addEventListener(
     "wheel",
     (event) => {
+      if (event.ctrlKey || event.defaultPrevented ||
+          Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+
       const now = performance.now();
-      const fresh = now - lastWheel > 160;
-      if (event.deltaY > 0) lastWheel = now;
+      const down = event.deltaY > 0;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const delta = event.deltaY * unit;
       if (phase === "full") {
         event.preventDefault();
         return;
       }
       if (phase === "half" || phase === "hold") {
         event.preventDefault();
-        if (event.deltaY <= 0 || !fresh) return;
-        growFull();
+        if (!down) return;
+
+        // A new trackpad swipe can accelerate while the previous swipe is still coasting.
+        const afterPause = now - lastWheel >= 65;
+        const renewedPush = momentumIsFading && delta >= Math.max(3, lastWheelDelta * 1.5);
+        const ready = now - halfStartedAt >= 100;
+        if (delta < lastWheelDelta * 0.8) momentumIsFading = true;
+        lastWheel = now;
+        lastWheelDelta = delta;
+        if (ready && (afterPause || renewedPush)) growFull();
         return;
       }
-      if (event.deltaY <= 0 || !inHero()) return;
+      if (!down || !inHero()) return;
       event.preventDefault();
       if (!arm()) return;
+      halfStartedAt = now;
+      lastWheel = now;
+      lastWheelDelta = delta;
+      momentumIsFading = false;
       growHalf();
     },
     { passive: false }
@@ -1141,48 +1160,4 @@ render();
     },
     { passive: false }
   );
-})();
-
-(function () {
-  const gap = 14;
-  const place = (frame, tip, event) => {
-    const rect = frame.getBoundingClientRect();
-    let x = event.clientX - rect.left + gap;
-    let y = event.clientY - rect.top + gap;
-    tip.style.left = x + "px";
-    tip.style.top = y + "px";
-    const tipRect = tip.getBoundingClientRect();
-    if (tipRect.right > window.innerWidth - 8) {
-      x = event.clientX - rect.left - tipRect.width - gap;
-      tip.style.left = x + "px";
-    }
-    if (tipRect.bottom > window.innerHeight - 8) {
-      y = event.clientY - rect.top - tipRect.height - gap;
-      tip.style.top = y + "px";
-    }
-  };
-  document.querySelectorAll("a.file-card").forEach((card) => {
-    const tip = card.querySelector(".card-tip");
-    if (!tip) return;
-    card.addEventListener("pointermove", (event) => place(card, tip, event));
-  });
-  const frame = document.querySelector(".foot-icons");
-  const iconTip = frame && frame.querySelector(".icon-tip");
-  if (frame && iconTip) {
-    frame.querySelectorAll(".foot-icon").forEach((icon) => {
-      const show = (event) => {
-        iconTip.textContent = icon.dataset.tip || "";
-        place(frame, iconTip, event);
-      };
-      icon.addEventListener("pointerenter", show);
-      icon.addEventListener("pointermove", show);
-      icon.addEventListener("focus", () => {
-        iconTip.textContent = icon.dataset.tip || "";
-        const rect = frame.getBoundingClientRect();
-        const iconRect = icon.getBoundingClientRect();
-        iconTip.style.left = iconRect.left - rect.left + "px";
-        iconTip.style.top = iconRect.top - rect.top - iconTip.offsetHeight - gap + "px";
-      });
-    });
-  }
 })();

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        var sunrise = [400, 395, 380, 360, 350, 350, 360, 365, 370, 370, 375, 390];
+        var sunset = [1110, 1120, 1115, 1110, 1115, 1125, 1130, 1120, 1100, 1080, 1070, 1080];
+        function themeFor(date) {
+          var minutes = date.getHours() * 60 + date.getMinutes();
+          var month = date.getMonth();
+          return minutes >= sunrise[month] && minutes < sunset[month] ? "light" : "dark";
+        }
+        function apply() {
+          var next = themeFor(new Date());
+          var root = document.documentElement;
+          if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", next === "dark" ? "#1a1816" : "#f7f4ef");
+        }
+        apply();
+        setInterval(apply, 60000);
+        function watchBar() {
+          var el = document.querySelector(".hero-bar");
+          if (!el) return;
+          var scroller = document.scrollingElement || document.documentElement;
+          function stick() {
+            var stuck = scroller.scrollTop > 4 && el.getBoundingClientRect().top <= 1;
+            el.classList.toggle("is-stuck", stuck);
+            if (stuck) el.style.setProperty("--bar-h", el.offsetHeight + "px");
+          }
+          stick();
+          window.addEventListener("scroll", stick, { passive: true });
+          window.addEventListener("resize", stick);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchBar);
+        else watchBar();
+      })();
+    </script>
+    <title>Rusty Nail Brand Identity Concepts · Vaishnavi Sivaramakrishnan</title>
+    <meta
+      name="description"
+      content="Three logo directions for Rusty Nail Cocktail Bar, presented in context."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .deck-slides {
+        display: grid;
+        gap: clamp(16px, 3vw, 36px);
+        margin: 32px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .deck-slides a, .deck-slides img { display: block; }
+      .deck-slides img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <article class="page case" id="top">
+          <div class="hero-bar">
+            <a class="brand" href="./">
+              <img class="avatar is-ready" src="assets/avatar.png?v=portrait2" alt="" width="32" height="32" />
+              <span>Vaishnavi’s folio</span>
+            </a>
+            <nav class="hero-nav" aria-label="Pages">
+              <a href="./">Home</a>
+              <a href="./#work">Projects</a>
+              <a href="about.html">About</a>
+            </nav>
+            <a class="talk" href="#connect">Let’s connect</a>
+          </div>
+
+          <a class="case-back" href="./#brand">← Branding and Visual</a>
+          <h1>Rusty Nail</h1>
+          <p class="case-lead">
+            Three logo concepts for Rusty Nail Cocktail Bar, each with a different take on vintage bar signage. The deck shows how the designs work across coasters, menus, and signs.
+          </p>
+          <ol class="deck-slides" aria-label="Rusty Nail brand identity presentation">
+            <li><a href="assets/rusty-nail/slide-1.png?v=3"><img src="assets/rusty-nail/slide-1.png?v=3" width="1920" height="1080" alt="Rusty Nail Cocktail Bar. Three logo directions, presented in context." /></a></li>
+            <li><a href="assets/rusty-nail/slide-2.png?v=3"><img src="assets/rusty-nail/slide-2.png?v=3" width="1920" height="1080" alt="Concept brief. A bar with history, even though it’s new. The brief covers style, color, typography and applications." loading="lazy" decoding="async" /></a></li>
+            <li><a href="assets/rusty-nail/slide-3.png?v=3"><img src="assets/rusty-nail/slide-3.png?v=3" width="1920" height="1080" alt="Color palette. Warm, earthy tones drawn from the logos: rust, teal, burgundy, copper, oat and charcoal." loading="lazy" decoding="async" /></a></li>
+            <li><a href="assets/rusty-nail/slide-4.png?v=3"><img src="assets/rusty-nail/slide-4.png?v=3" width="1920" height="1080" alt="Direction one. Playful and musical. The logo appears on a bar coaster and a framed print." loading="lazy" decoding="async" /></a></li>
+            <li><a href="assets/rusty-nail/slide-5.png?v=3"><img src="assets/rusty-nail/slide-5.png?v=3" width="1920" height="1080" alt="Direction two. Rustic and authentic. The round logo appears on a bar coaster and a bar sign." loading="lazy" decoding="async" /></a></li>
+            <li><a href="assets/rusty-nail/slide-6.png?v=3"><img src="assets/rusty-nail/slide-6.png?v=3" width="1920" height="1080" alt="Direction three. Refined and premium. The logo appears on a bar coaster and a wall plaque." loading="lazy" decoding="async" /></a></li>
+            <li><a href="assets/rusty-nail/slide-7.png?v=3"><img src="assets/rusty-nail/slide-7.png?v=3" width="1920" height="1080" alt="Three menus, three personalities. The logo directions shown side by side on cocktail menus." loading="lazy" decoding="async" /></a></li>
+          </ol>
+
+          <p class="case-close"><a href="./#brand">All Branding and Visual projects</a></p>
+
+          <footer class="site-foot" id="connect">
+            <div class="site-foot-main">
+              <div class="site-foot-copy">
+                <h2 class="site-foot-kicker">As M. Cobanli said, I believe</h2>
+                <blockquote class="quote">
+                  <p>Great design is the iteration<br>of good design.</p>
+                </blockquote>
+              </div>
+              <div class="foot-icons">
+                <a class="foot-icon foot-icon-mail" href="mailto:vaishnavisiva03@gmail.com" aria-label="Email me at vaishnavisiva03@gmail.com" data-tip="email me · vaishnavisiva03@gmail.com">
+                  <img src="assets/icons/gmail.png?v=tight" alt="" width="78" height="78" />
+                </a>
+                <a
+                  class="foot-icon foot-icon-in"
+                  href="https://www.linkedin.com/in/vaishnavi-sivaramakrishnan-15757b174/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  data-tip="view linkedin"
+                >
+                  <img src="assets/icons/linkedin.png?v=tight" alt="" width="86" height="86" />
+                </a>
+                <a
+                  class="foot-icon foot-icon-file"
+                  href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Resume"
+                  data-tip="view resume"
+                >
+                  <img src="assets/icons/resume.png?v=tight" alt="" width="84" height="84" />
+                </a>
+                <span class="card-tip icon-tip" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="site-foot-bar">
+              <p class="closing">Designed with passion, vibecoded with cursor.</p>
+              <div class="site-foot-end">
+                <a class="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </footer>
+        </article>
+      </main>
+    </div>
+    <script src="portfolio-tooltips.js" defer></script>
+  </body>
+</html>

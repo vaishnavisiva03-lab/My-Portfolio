@@ -60,6 +60,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html:has(#brand:target) {
+  scroll-behavior: auto;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -228,13 +232,13 @@ html[data-theme="dark"] .hero-bar .talk:focus-visible {
   margin-left: -4px;
 }
 
-.brand {
+.hero-bar .brand {
   display: flex;
   align-items: center;
   gap: 8px;
   z-index: 1;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: 999px;
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
@@ -242,7 +246,7 @@ html[data-theme="dark"] .hero-bar .talk:focus-visible {
   color: var(--text);
 }
 
-.brand:hover {
+.hero-bar .brand:hover {
   background: var(--hover);
 }
 
@@ -782,6 +786,10 @@ h2 {
   line-height: 1.12;
 }
 
+#work:focus {
+  outline: none;
+}
+
 .work-folder {
   width: 0.85em;
   height: 0.85em;
@@ -792,6 +800,85 @@ h2 {
 
 .brand-section {
   margin-top: 48px;
+  min-height: clamp(440px, 72svh, 740px);
+  padding-block: clamp(24px, 4vw, 56px) clamp(88px, 14vh, 144px);
+}
+
+.brand-section #brand {
+  margin-top: 0;
+}
+
+.brand-interlude {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.brand-interlude-stage {
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 48px 0;
+  font-size: clamp(2.5rem, 9vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+.brand-interlude-wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+}
+
+.brand-interlude-hand {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0;
+  filter: drop-shadow(0 0.08em 0.1em rgba(0, 0, 0, 0.16));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-interlude.is-scroll-driven {
+    min-height: 106vh;
+    min-height: 106svh;
+  }
+
+  .is-scroll-driven .brand-interlude-stage {
+    position: sticky;
+    top: 0;
+    height: 76vh;
+    height: 76svh;
+    padding: 24vh 0 0;
+    padding-top: 24svh;
+  }
+
+  .brand-interlude.is-scroll-driven + .brand-section {
+    margin-top: 12px;
+  }
+
+  .brand-interlude.is-scroll-driven.is-returning {
+    min-height: 0;
+  }
+
+  .is-returning .brand-interlude-stage {
+    display: none;
+  }
+
+  .is-scroll-driven .brand-interlude-stage > span {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  .is-scroll-driven .brand-interlude-wait {
+    transform: translateY(var(--wait-offset, 0em)) scale(var(--wait-scale, 1));
+  }
+
+  .is-scroll-driven .brand-interlude-more {
+    opacity: var(--more-opacity, 0);
+    transform: translateY(var(--more-offset, 0.4em));
+  }
 }
 
 .brand-board {
@@ -890,7 +977,8 @@ h2 {
 }
 
 .brand-tabs {
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   margin-left: auto;
   justify-content: flex-end;
 }
@@ -905,7 +993,7 @@ h2 {
   font-weight: 500;
 }
 
-.brand-tabs button[aria-selected="true"] {
+.brand-tabs button[aria-pressed="true"] {
   color: #fff;
   border-bottom-color: #fff;
 }
@@ -957,7 +1045,6 @@ h2 {
 .brand-thumb-3 { background: linear-gradient(160deg, #2a2a2a, #111); }
 .brand-thumb-4 { background: linear-gradient(160deg, #d9ecff, #b7d4f5); }
 .brand-thumb-5 { background: linear-gradient(160deg, #f7d7e8, #e7b7cf); }
-.brand-thumb-6 { background: linear-gradient(160deg, #e7f3ea, #c9e2d2); }
 
 .brand-card-meta {
   justify-content: space-between;
@@ -987,7 +1074,6 @@ h2 {
 .brand-swatch-kit { background: #8b4fd4; }
 .brand-swatch-sky { background: #7eb6ef; }
 .brand-swatch-rose { background: #e7a0c4; }
-.brand-swatch-mint { background: #8fceb0; }
 
 .brand-tag {
   flex: none;
@@ -1017,7 +1103,7 @@ html[data-theme="light"] .brand-tabs button {
   color: #6e6e6e;
 }
 
-html[data-theme="light"] .brand-tabs button[aria-selected="true"] {
+html[data-theme="light"] .brand-tabs button[aria-pressed="true"] {
   color: #1e1e1e;
   border-bottom-color: #1e1e1e;
 }
