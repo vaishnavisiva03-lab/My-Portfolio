@@ -287,6 +287,7 @@ html[data-theme="dark"] .about-scrapbook {
 }
 
 .experience-role:last-child { padding-bottom: 0; }
+#mint-nft { scroll-margin-top: 120px; }
 .experience-company { margin: 3px 0 0; color: var(--text-2); }
 .experience-gutter { position: relative; }
 

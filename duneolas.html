@@ -50,7 +50,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=study-feedback-tiles" />
+    <link rel="stylesheet" href="styles.css?v=study-yellow-lesson-pills" />
   </head>
   <body>
     <div class="app">
@@ -62,9 +62,9 @@
               <span>Vaishnavi’s folio</span>
             </a>
             <nav class="hero-nav" aria-label="Pages">
-              <a href="./">Home</a>
-              <a href="./#work" aria-current="page">Projects</a>
-              <a href="about.html">About</a>
+              <a href="./#work" aria-current="page">Work</a>
+              <a href="about.html">About me</a>
+              <a href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit" target="_blank" rel="noopener noreferrer">Resume</a>
             </nav>
             <a class="talk" href="#connect">Let’s connect</a>
           </div>
@@ -98,75 +98,80 @@
           <section class="case-section case-overview" id="overview">
           <h1>Practice software for Irish GP clinics</h1>
           <p class="case-lead">
-            Duneolas is a cloud-based practice management platform for GP practices in Ireland, built around an intelligent electronic health record. <strong>It supports the clinic day, from booking and consultations to billing and chronic disease reviews.</strong>
+            Duneolas is a cloud-based practice management platform for Irish GP clinics. <strong>It supports the clinic day, from booking and consultations to billing and chronic disease reviews.</strong>
           </p>
-          <p>As <strong>lead designer</strong>, I took the work from discovery to design, shaping each workflow around how clinics operate.</p>
-          <p>I also designed the services around the product, including the <strong>patient portal and the admin tools</strong> for practices and the Duneolas team.</p>
+          <p>As <strong>lead designer</strong>, I took the work from discovery to design, shaping workflows around how clinics operate.</p>
+
+          <ul class="case-stats">
+            <li class="case-stat-featured">
+              <strong>20+</strong>
+              <span>practices use the platform</span>
+            </li>
+            <li>
+              <strong>30+</strong>
+              <span>interviews with doctors, nurses and practice managers informed the workflows</span>
+            </li>
+            <li>
+              <strong>150+</strong>
+              <span>MVP screens designed across 25+ modules that shipped</span>
+            </li>
+          </ul>
 
           <div class="case-role">
             <dl class="case-role-details">
               <div><dt>Role</dt><dd>Lead product and UX designer</dd></div>
               <div><dt>Team</dt><dd>Product manager, data engineer, front-end and back-end engineers, QA tester, and doctor</dd></div>
-              <div><dt>Scope</dt><dd>Research, information architecture, UX and UI, the design system, and the patient and admin portals</dd></div>
+              <div><dt>Scope</dt><dd>Research, information architecture, UX and UI, the design system, the patient portal, and admin tools for practices and the Duneolas team</dd></div>
               <div><dt>Timeline</dt><dd>November 2024 – Present</dd></div>
             </dl>
           </div>
 
-          <ul class="case-stats">
-            <li>
-              <strong>150+</strong>
-              <span>screens designed for the MVP across 25+ shipped modules</span>
-            </li>
-            <li>
-              <strong>30+</strong>
-              <span>interviews with doctors, nurses and practice managers</span>
-            </li>
-            <li>
-              <strong>20+</strong>
-              <span>practices use the platform</span>
-            </li>
-          </ul>
           </section>
 
           <section class="case-section" id="problem">
             <h2>The problem and the users</h2>
-            <p>The project began with a look at where existing practice software slowed staff down. Each role had a different set of tasks, from booking appointments to issuing prescriptions.</p>
-            <h3 class="case-subhead">Users</h3>
-            <ul class="case-grid case-grid-2">
+            <p>Existing practice software slowed down everyday work, from booking appointments to issuing prescriptions.</p>
+            <h3 class="case-subhead" id="duneolas-users">Who uses Duneolas</h3>
+            <ul class="case-grid case-users" role="list" aria-labelledby="duneolas-users">
               <li>
+                <div class="case-user-portrait case-user-doctor" aria-hidden="true"></div>
                 <h3>Doctors</h3>
-                <p>Visits, prescribing, referrals</p>
+                <p>Run consultations, prescribe, make referrals and carry out other major clinical tasks.</p>
               </li>
               <li>
+                <div class="case-user-portrait case-user-nurse" aria-hidden="true"></div>
                 <h3>Nurses</h3>
-                <p>Visits, immunisations, results</p>
+                <p>See patients, take samples, record immunisations and review results.</p>
               </li>
               <li>
+                <div class="case-user-portrait case-user-manager" aria-hidden="true"></div>
                 <h3>Admin and practice managers</h3>
-                <p>Booking, payments, reports</p>
+                <p>Book appointments, process payments and run reports.</p>
               </li>
               <li>
+                <div class="case-user-portrait case-user-team" aria-hidden="true"></div>
                 <h3>Duneolas team</h3>
-                <p>Control parts of the system</p>
+                <p>Manage internal system controls.</p>
               </li>
             </ul>
-            <h3 class="case-subhead">Problems</h3>
-            <ul class="case-grid case-grid-2">
+            <div class="case-problem-connector" aria-hidden="true">↓</div>
+            <h3 class="case-subhead case-problem-heading" id="duneolas-problems">Where the software got in the way</h3>
+            <ul class="case-grid case-problems" role="list" aria-labelledby="duneolas-problems">
               <li>
                 <h3>Dated look and feel</h3>
                 <p>Systems that feel 20+ years old</p>
               </li>
               <li>
-                <h3>Scattered, cluttered information</h3>
-                <p>Too many tabs, or too much on one page</p>
+                <h3>Hard to find the right information</h3>
+                <p>Details were scattered across tabs or crowded onto one page.</p>
               </li>
               <li>
-                <h3>Locked pop-ups</h3>
-                <p>Closing one loses the user’s work</p>
+                <h3>Pop-ups interrupted tasks</h3>
+                <p>Closing a pop-up meant losing work in progress.</p>
               </li>
               <li>
-                <h3>Data isn’t put to good use</h3>
-                <p>Not brought to doctors when needed</p>
+                <h3>Clinical data was hard to access</h3>
+                <p>Doctors couldn’t see relevant data when they needed it.</p>
               </li>
             </ul>
             <aside class="callout case-callout">
@@ -252,9 +257,9 @@
                   Research approach
                 </h3>
                 <ul class="case-approach-rows" role="list">
-                  <li><strong>Understand the current workflow.</strong> Reviewed existing systems and interviewed doctors about their day-to-day work.</li>
-                  <li><strong>Find recurring friction.</strong> Used task analysis and affinity mapping to identify where workflows slowed staff down.</li>
-                  <li><strong>Turn findings into requirements.</strong> Used the recurring pain points to define what each module needed to support.</li>
+                  <li><strong>Understand the current workflow.</strong> Reviewed existing systems against usability heuristics and used semi-structured interviews to learn how doctors worked with them.</li>
+                  <li><strong>Find recurring friction.</strong> Broke down key workflows through task analysis, grouped observations with affinity mapping, and mapped where staff ran into problems.</li>
+                  <li><strong>Turn findings into requirements.</strong> Used the recurring pain points to define which tasks and features each module needed to support.</li>
                 </ul>
               </div>
               <div>
@@ -263,21 +268,32 @@
                   Design approach
                 </h3>
                 <ul class="case-approach-rows" role="list">
-                  <li><strong>Match the design effort to the risk.</strong> Took high-risk modules through the full design cycle and reused proven patterns where they fit.</li>
-                  <li><strong>Build shared patterns first.</strong> Designed navigation, the patient header, and the chart before building the modules that relied on them.</li>
-                  <li><strong>Define what’s ready to ship.</strong> Checked roles, accessibility, and empty, error, and loading states before handoff.</li>
+                  <li><strong>Match the design effort to the risk.</strong> Took high-risk modules through the full design cycle, reused established layouts for familiar workflows, and gave low-risk modules a lighter review.</li>
+                  <li><strong>Build shared patterns first.</strong> Started with navigation, the patient header, the chart, and shared components. Mapped each module’s existing information structure to see where new features fit.</li>
+                  <li><strong>Review decisions and define what’s ready to ship.</strong> Took each module from brief and flow through low-fidelity drafts, client review, and final designs. Logged decisions and checked roles, accessibility, data-heavy views, empty, error, and loading states, and design system consistency before handoff.</li>
                 </ul>
               </div>
             </div>
           </section>
 
           <section class="case-section" id="outcomes">
-            <h2>Outcomes and reflection</h2>
-            <p>More than 20 practices use the platform. Early reviews gave clients a chance to shape each module while the team could still adjust the design.</p>
-            <div class="case-stack">
-              <article class="case-block">
-                <h3>What I learned</h3>
-                <p>I learned to share the first draft early, while there was still time to test assumptions and change the workflow.</p>
+            <h2>What I learned</h2>
+            <div class="case-lessons">
+              <article class="case-lesson">
+                <h3>01 · Prototype earlier and bring feedback into the design</h3>
+                <dl>
+                  <div><dt>Before</dt><dd>I reviewed two or three high-fidelity options on calls and tracked feedback in separate tickets.</dd></div>
+                  <div><dt>What changed</dt><dd>I used Claude Design to prototype and test options sooner, and invited doctors and other users to comment directly.</dd></div>
+                  <div><dt>What improved</dt><dd>Faster iteration and better collaboration with fewer calls.</dd></div>
+                </dl>
+              </article>
+              <article class="case-lesson">
+                <h3>02 · A design system needs a shared decision log</h3>
+                <dl>
+                  <div><dt>Before</dt><dd>Teams made decisions module by module. Diverging patterns led to extra iterations on complex modules.</dd></div>
+                  <div><dt>What changed</dt><dd>We compared patterns in regular catch-ups and kept a shared log of decisions we could reuse.</dd></div>
+                  <div><dt>What improved</dt><dd>More consistent patterns across modules.</dd></div>
+                </dl>
               </article>
             </div>
           </section>

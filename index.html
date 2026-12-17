@@ -50,7 +50,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=centered-brand-return" />
+    <link rel="stylesheet" href="styles.css?v=mint-nft-cover" />
     <link rel="stylesheet" href="bring.css?v=section-gap" />
     <script type="module" src="bring.js"></script>
   </head>
@@ -70,9 +70,9 @@
                 <span>Vaishnavi’s folio</span>
               </a>
               <nav class="hero-nav" aria-label="Pages">
-                <a href="./" aria-current="page">Home</a>
-                <a href="#work">Projects</a>
-                <a href="about.html">About</a>
+                <a href="#work" aria-current="page">Work</a>
+                <a href="about.html">About me</a>
+                <a href="https://docs.google.com/document/d/1tiiSfvD04jD5SPaPqlB2st2YQemHGq6UfgwjA6tlWBg/edit" target="_blank" rel="noopener noreferrer">Resume</a>
               </nav>
               <a class="talk" href="#connect">Let’s connect</a>
           </div>
@@ -210,17 +210,19 @@
             <li>
               <article class="file-card file-card-wide">
                 <a class="file-thumb thumb-duneolas has-cover" href="duneolas.html" aria-label="Duneolas">
-                  <img src="assets/duneolas-cover.jpg?v=cover" alt="" />
+                  <img src="assets/duneolas-cover.png" width="1512" height="982" alt="" />
                 </a>
                 <div class="file-aside">
                   <div class="file-heading">
-                    <span class="file-copy">
-                      <span class="file-name">Duneolas</span>
-                      <span class="file-meta">Healthcare practice management system</span>
-                    </span>
+                    <a class="file-name" href="duneolas.html">Practice software for Irish GP clinics</a>
+                    <ul class="file-tags" role="list" aria-label="Project tags">
+                      <li>Healthcare</li>
+                      <li>B2B SaaS</li>
+                      <li>Enterprise UX</li>
+                    </ul>
                   </div>
-                  <p class="file-overview">A cloud practice system for Irish GP clinics, covering booking, consultations, billing, and chronic disease reviews. 20+ practices are using it.</p>
-                  <a class="file-cta" href="duneolas.html">View case study</a>
+                  <p class="file-overview">Duneolas is a cloud practice system for Irish GP clinics, covering booking, consultations, billing, and chronic disease reviews. 20+ practices are using it.</p>
+                  <a class="file-cta" href="duneolas.html">View case study <span aria-hidden="true">→</span></a>
                 </div>
               </article>
             </li>
@@ -230,34 +232,17 @@
                 <li>
                     <a
                       class="file-card"
-                      href="https://vaishportfolio.framer.website/docit"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="about.html#mint-nft"
                       >
-                      <span class="card-tip" aria-hidden="true">view case study</span>
-                      <span class="file-thumb thumb-docit">
-                        <span class="file-mark" aria-hidden="true"></span>
-                        <span class="file-cover-title" aria-hidden="true">Enhancing Docit</span>
+                      <span class="card-tip" aria-hidden="true">view project experience</span>
+                      <span class="file-thumb thumb-mint has-cover">
+                        <img src="assets/mint-nft-cover.jpg" alt="" width="1920" height="1080" />
                       </span>
                       <span class="file-foot">
-                        <span class="file-badge" aria-hidden="true"><span class="row-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32" focusable="false">
-                          <rect x="3" y="11" width="26" height="17" rx="2" fill="#f2f6fb" />
-                          <rect x="3" y="11" width="26" height="3.4" rx="1" fill="#d7e2ee" />
-                          <rect x="11" y="3" width="10" height="9" rx="1.4" fill="#e23d3d" />
-                          <rect x="14.7" y="4.4" width="2.6" height="6.2" rx="0.5" fill="#fff" />
-                          <rect x="12.6" y="6.2" width="6.8" height="2.6" rx="0.5" fill="#fff" />
-                          <rect x="6.2" y="16.4" width="5.2" height="4" rx="0.5" fill="#4f9fe6" />
-                          <rect x="13.4" y="16.4" width="5.2" height="4" rx="0.5" fill="#4f9fe6" />
-                          <rect x="20.6" y="16.4" width="5.2" height="4" rx="0.5" fill="#4f9fe6" />
-                          <rect x="13.2" y="22.2" width="5.6" height="5.8" rx="0.5" fill="#7f9bb6" />
-                        </svg>
-                      </span></span>
                         <span class="file-copy">
-                          <span class="file-name">Enhancing Docit</span>
-                          <span class="file-meta">Healthcare, HCI · Academic · 2024</span>
-                          <span class="file-desc">A user-centred redesign of the hospital task
-                        management system in Ireland, HCI project 2024.</span>
+                          <span class="file-name">Mint NFT</span>
+                          <span class="file-meta">Web3 · Product design</span>
+                          <span class="file-desc">Designed the NFT minting flow and interface for Mint Dehidden.</span>
                         </span>
                       </span>
                     </a>
@@ -327,15 +312,12 @@
           <section class="brand-section" aria-labelledby="brand">
             <h2 id="brand" data-scroll-reveal><img class="work-folder" src="assets/icons/work-folder.png" width="450" height="450" alt="" />Branding and Visual</h2>
             <div class="brand-board" data-scroll-reveal>
-              <div class="brand-board-sub">
-                <p>Designs out in the wild</p>
-                <div class="brand-tabs" role="group" aria-label="Filter projects by category">
-                  <button type="button" data-filter="all" aria-pressed="true" aria-controls="brand-projects">All</button>
-                  <button type="button" data-filter="branding" aria-pressed="false" aria-controls="brand-projects">Branding</button>
-                  <button type="button" data-filter="merch" aria-pressed="false" aria-controls="brand-projects">Merch</button>
-                  <button type="button" data-filter="logo" aria-pressed="false" aria-controls="brand-projects">Logo</button>
-                  <button type="button" data-filter="packaging" aria-pressed="false" aria-controls="brand-projects">Packaging</button>
-                </div>
+              <div class="brand-tabs" role="group" aria-label="Filter projects by category">
+                <button type="button" data-filter="all" aria-pressed="true" aria-controls="brand-projects">All</button>
+                <button type="button" data-filter="branding" aria-pressed="false" aria-controls="brand-projects">Branding</button>
+                <button type="button" data-filter="merch" aria-pressed="false" aria-controls="brand-projects">Merch</button>
+                <button type="button" data-filter="logo" aria-pressed="false" aria-controls="brand-projects">Logo</button>
+                <button type="button" data-filter="packaging" aria-pressed="false" aria-controls="brand-projects">Packaging</button>
               </div>
               <ul class="brand-cards" id="brand-projects">
                 <li class="brand-card">
