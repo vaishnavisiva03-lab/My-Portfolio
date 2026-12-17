@@ -60,26 +60,3 @@ new ResizeObserver(drawTimeline).observe(timeline);
 window.addEventListener("scroll", scheduleProgress, { passive: true });
 motion.addEventListener("change", scheduleProgress);
 drawTimeline();
-
-const bringSection = document.querySelector(".bring");
-const bringCards = bringSection.querySelectorAll(".bring-card");
-
-if (!motion.matches && "IntersectionObserver" in window) {
-  bringSection.classList.add("has-scroll-entrance");
-
-  const sectionObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    bringSection.classList.add("has-entered");
-    sectionObserver.disconnect();
-  }, { threshold: 0.18 });
-  sectionObserver.observe(bringSection);
-
-  const cardObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("has-entered");
-      cardObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.15 });
-  bringCards.forEach(card => cardObserver.observe(card));
-}

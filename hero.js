@@ -510,7 +510,7 @@ function bootMascot(parts) {
     const h = canvas.clientHeight || stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(h, 1);
-    camera.fov = (2 * Math.atan(2.7 / 8) * 180) / Math.PI;
+    camera.fov = (2 * Math.atan(2.5 / 8) * 180) / Math.PI;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);

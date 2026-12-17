@@ -51,8 +51,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="about.css?v=natural-reveal" />
-    <script src="about.js?v=natural-reveal" defer></script>
+    <link rel="stylesheet" href="about.css?v=scrapbook-fold" />
+    <script src="about.js?v=shared-bring" defer></script>
+    <link rel="stylesheet" href="bring.css" />
+    <script type="module" src="bring.js"></script>
   </head>
   <body>
     <div class="app">
@@ -71,8 +73,67 @@
             <a class="talk" href="#connect">Let’s connect</a>
           </div>
 
+          <div class="about-whiteboard">
+            <div class="about-board-mounts" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="about-scrapbook">
+              <div class="scrapbook-name">
+                <h1>Hi, I’m Vaishnavi.</h1>
+                <p>I started out designing spaces. I got curious about how people find their way through them.</p>
+              </div>
+              <section class="scrapbook-path scrapbook-side" aria-labelledby="behind-screens">
+                <h2 id="behind-screens">Life behind screens</h2>
+                <p>From floor plans to user flows. I studied human-computer interaction at UCD and brought what architecture taught me about how people navigate spaces into product design.</p>
+                <ul class="scrapbook-notes" aria-label="Design skills and tools">
+                  <li class="scrapbook-note">User research and usability testing</li>
+                  <li class="scrapbook-note">Prototyping and design systems</li>
+                  <li class="scrapbook-note">Figma, FigJam, Illustrator and Webflow</li>
+                </ul>
+              </section>
+              <figure class="about-board-photo">
+                <div class="about-board-photo-crop">
+                  <img src="assets/noticeboard-photo.jpg" width="665" height="1182" alt="Vaishnavi Sivaramakrishnan standing beside a storefront" />
+                </div>
+              </figure>
+              <section class="scrapbook-curiosity scrapbook-side" aria-labelledby="beyond-screens">
+                <h2 id="beyond-screens">Life beyond screens</h2>
+                <p>A jack of all trades, happily so. I love picking up a new skill and seeing where it takes me.</p>
+                <ul class="scrapbook-notes" aria-label="Interests outside design">
+                  <li class="scrapbook-note">
+                    <details class="scrapbook-player">
+                      <summary>
+                        <span class="scrapbook-vinyl" aria-hidden="true"></span>
+                        <span>Trained Carnatic singer<small>Open record player</small></span>
+                      </summary>
+                      <p>Recording coming soon.</p>
+                    </details>
+                  </li>
+                  <li class="scrapbook-note scrapbook-piece scrapbook-yarn">
+                    <figure>
+                      <img src="assets/icons/crochet-yarn.png" width="450" height="450" alt="" />
+                      <figcaption>Learning to crochet</figcaption>
+                    </figure>
+                  </li>
+                  <li class="scrapbook-note scrapbook-piece scrapbook-sketch">
+                    <figure>
+                      <img src="assets/noticeboard-sketch.jpg" width="431" height="480" alt="Pencil portrait of a person with short dark hair" />
+                      <figcaption>Sketching portraits</figcaption>
+                    </figure>
+                  </li>
+                  <li class="scrapbook-note"><span aria-hidden="true">🤸</span> Working towards a freestanding handstand</li>
+                  <li class="scrapbook-note"><span aria-hidden="true">📚</span> Sci-fi and myth retellings</li>
+                  <li class="scrapbook-note"><span aria-hidden="true">🥾</span> Usually up for a hike</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
           <div class="experience">
-            <h1>My <span class="about-highlight">Journey</span> so far...</h1>
+            <h1 class="about-icon-title">
+              <img src="assets/icons/journey-road.png?v=2" width="256" height="256" alt="" />
+              <span>My <span class="about-highlight">Journey</span> so far...</span>
+            </h1>
             <div class="experience-timeline">
               <svg class="experience-map" aria-hidden="true">
                 <path class="experience-base" fill="none" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round" />
@@ -88,8 +149,12 @@
                 <span class="experience-gutter" aria-hidden="true"><span class="experience-node is-current"></span></span>
                 <div class="experience-details">
                   <h2>UI/UX Designer</h2>
-                  <p>Sole designer on a multi-tenant GP practice management platform, owning every module from requirements to high-fidelity UI, plus an accessible design system and AI-assisted clinical workflows.</p>
+                  <ul class="experience-points">
+                    <li>Designed across the Irish GP care journey, from patient touchpoints to clinical and practice admin workflows. Used insights from 30+ walkthrough interviews with doctors, nurses and practice managers to improve how those steps fit together.</li>
+                    <li>Led design for 25+ platform modules and maintained the Figma design system, using shared tokens, components and interaction patterns to keep the growing product consistent and accessible.</li>
+                  </ul>
                   <span class="experience-result">20+ practices live</span>
+                  <span class="experience-result">Designed 200+ screens</span>
                 </div>
               </li>
               <li class="experience-role">
@@ -100,8 +165,12 @@
                 <span class="experience-gutter" aria-hidden="true"><span class="experience-node is-education"></span></span>
                 <div class="experience-details">
                   <h2>MSc Human-Computer Interaction</h2>
-                  <p>Went deep on research and interaction design. Graduated with First Class Honours.</p>
-                  <span class="experience-result">1.1 Honours</span>
+                  <ul class="experience-points">
+                    <li>Applied user-centred design and research methods to Enhancing Docit, a real-world project to redesign hospital task management software in Ireland.</li>
+                    <li>Earned an A+ in the 30-credit HCI Design Project and in Topics in HCI.</li>
+                  </ul>
+                  <span class="experience-result">First Class Honours</span>
+                  <span class="experience-result">GPA 3.89/4.2</span>
                 </div>
               </li>
               <li class="experience-role">
@@ -112,8 +181,11 @@
                 <span class="experience-gutter" aria-hidden="true"><span class="experience-node"></span></span>
                 <div class="experience-details">
                   <h2>UI/UX Designer</h2>
-                  <p>Designed campaign microsites and Flipkart’s immersive metaverse experience, balancing user needs, business goals and technical constraints.</p>
-                  <span class="experience-result">20,000+ engagement hours</span>
+                  <ul class="experience-points">
+                    <li>Designed the Celio × Emiway campaign microsite, which drew 8,000+ visitors and helped lift apparel sales by 10%.</li>
+                    <li>Designed Flipkart’s immersive metaverse experience, which generated 20,000+ hours of engagement across 2,300 Indian cities.</li>
+                  </ul>
+                  <span class="experience-result">20,000+ hours of engagement in Flipkart’s metaverse</span>
                 </div>
               </li>
               <li class="experience-role">
@@ -124,8 +196,11 @@
                 <span class="experience-gutter" aria-hidden="true"><span class="experience-node"></span></span>
                 <div class="experience-details">
                   <h2>UI/UX Designer</h2>
-                  <p>Contributed to research, design and launch of Coinbase Wallet India, and shaped the NFT and analytics dashboard experiences.</p>
-                  <span class="experience-result">CAC $12 → $1.20</span>
+                  <ul class="experience-points">
+                    <li>Contributed to the research, design and launch of Coinbase Wallet India. The launch reached 100,000+ verified users.</li>
+                    <li>Defined the NFT minting flow and interface for Mint Dehidden, where users minted 10,392 NFTs in three months.</li>
+                  </ul>
+                  <span class="experience-result">90% lower customer acquisition cost for Coinbase Wallet India</span>
                 </div>
               </li>
               <li class="experience-role">
@@ -136,7 +211,10 @@
                 <span class="experience-gutter" aria-hidden="true"><span class="experience-node"></span></span>
                 <div class="experience-details">
                   <h2>Visual &amp; UI/UX Designer</h2>
-                  <p>Owned the full design process across real estate, food and digital marketing, from briefs and user flows to final UI in Figma.</p>
+                  <ul class="experience-points">
+                    <li>Designed 15+ websites and 3+ mobile apps across real estate, food and digital marketing, from the brief to final UI in Figma.</li>
+                    <li>Built visual identities that carried across logos, packaging, menus and digital assets.</li>
+                  </ul>
                   <span class="experience-result">15+ sites, 3+ apps</span>
                 </div>
               </li>
@@ -148,15 +226,22 @@
                 <span class="experience-gutter" aria-hidden="true"><span class="experience-node is-education"></span></span>
                 <div class="experience-details">
                   <h2>Bachelor of Architecture</h2>
-                  <p>Where it started: designing spaces people move through, which still shapes how I think about flow.</p>
+                  <ul class="experience-points">
+                    <li>Studied how people move through and use physical spaces, building a foundation in spatial design.</li>
+                    <li>Brought that thinking into digital design, where it shapes how I organise information and guide people through a task.</li>
+                  </ul>
+                  <span class="experience-result">CGPA 8.21/10</span>
+                  <span class="experience-result">Student Council President</span>
                 </div>
               </li>
               </ol>
             </div>
 
             <section class="bring" aria-labelledby="bring-title">
-              <img class="bring-badge" src="assets/icons/idea-box-transparent.png" width="96" height="96" alt="" />
-<h1 id="bring-title" class="bring-title">What I <span class="about-highlight">bring</span> to the table</h1>
+              <h1 id="bring-title" class="bring-title about-icon-title">
+                <img src="assets/icons/bring-workspace-blue.png" width="450" height="450" alt="" />
+                <span>What I <span class="about-highlight">bring</span> to the table</span>
+              </h1>
 <div class="bring-grid">
 <div class="bring-card"><h2>Design is a way of thinking</h2><p>The same questions travel with me from buildings to interfaces: who is this for, and how should it feel?</p><div class="bring-visual"><span class="bring-tag">🏛️ Architecture</span><span class="bring-tag">🩺 Healthcare</span><span class="bring-tag">💳 Fintech</span><span class="bring-tag">🪙 Web3</span></div></div>
 <div class="bring-card"><h2>Structure, from walls to tokens</h2><p>Architecture taught me to build systems that hold up. Now it’s design tokens, components and patterns.</p><div class="bring-visual"><svg class="bring-plan" viewBox="0 0 320 130" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="12" y="14" width="120" height="100"/><path d="M72 14v44M12 66h60M72 90v24M72 58a16 16 0 0 1 16 16"/><path d="M148 64h34m-8-8 8 8-8 8" stroke="var(--accent)"/><rect x="198" y="14" width="110" height="100" rx="10" stroke="var(--accent)"/><rect x="210" y="26" width="86" height="14" rx="5" fill="var(--accent)" stroke="none" opacity=".85"/><rect x="210" y="50" width="38" height="26" rx="5" stroke="var(--accent)"/><rect x="258" y="50" width="38" height="26" rx="5" stroke="var(--accent)"/><rect x="210" y="86" width="86" height="16" rx="8" stroke="var(--accent)"/></svg></div></div>
@@ -202,7 +287,7 @@
               </div>
             </div>
             <div class="site-foot-bar">
-              <p class="closing">Designed with passion, vibecoded with cursor.</p>
+              <p class="closing">Designed with passion, vibecoded with Cursor, Codex and whatnot.</p>
               <div class="site-foot-end">
                 <a class="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
               </div>

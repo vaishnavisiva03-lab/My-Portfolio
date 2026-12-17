@@ -19,13 +19,6 @@ function updateReveal() {
     bounds = interlude.getBoundingClientRect();
   } else if (delta < 0 && bounds.top < 0) {
     interlude.classList.add("is-returning");
-    // Keep the gallery in place when returning from below the interlude.
-    const removedHeight = bounds.height - interlude.offsetHeight;
-    window.scrollTo({
-      top: scrollY - Math.min(removedHeight, -bounds.top),
-      behavior: "instant",
-    });
-    lastScrollY = window.scrollY;
     return;
   }
 
